@@ -1,0 +1,221 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="pedidos_empleado" language="java" pageWidth="595" pageHeight="842" whenNoDataType="NoDataSection" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1bd3cae7-8830-4a62-b62d-d5b3c009e9b5" summaryNewPage="true">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Sample DB"/>
+	<style name="FechaRojo">
+		<conditionalStyle forecolor="#FF0000">
+			<conditionExpression><![CDATA[$F{SHIPPEDDATE} != null && $F{SHIPPEDDATE}.after($F{REQUIREDDATE})]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<parameter name="anio" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[select ORDERID,  EMPLOYEEID,CUSTOMERID,
+ORDERDATE, REQUIREDDATE,SHIPPEDDATE,SHIPCOUNTRY, FREIGHT
+FROM ORDERS
+where YEAR(ORDERDATE) = $P{anio}
+ORDER BY EMPLOYEEID, ORDERDATE ]]></query>
+	<field name="ORDERID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="ORDERID"/>
+		<property name="com.jaspersoft.studio.field.label" value="ORDERID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<field name="EMPLOYEEID" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="EMPLOYEEID"/>
+		<property name="com.jaspersoft.studio.field.label" value="EMPLOYEEID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<field name="CUSTOMERID" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="CUSTOMERID"/>
+		<property name="com.jaspersoft.studio.field.label" value="CUSTOMERID"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<field name="ORDERDATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="ORDERDATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="ORDERDATE"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<field name="REQUIREDDATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="REQUIREDDATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="REQUIREDDATE"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<field name="SHIPPEDDATE" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="SHIPPEDDATE"/>
+		<property name="com.jaspersoft.studio.field.label" value="SHIPPEDDATE"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<field name="SHIPCOUNTRY" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="SHIPCOUNTRY"/>
+		<property name="com.jaspersoft.studio.field.label" value="SHIPCOUNTRY"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<field name="FREIGHT" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="FREIGHT"/>
+		<property name="com.jaspersoft.studio.field.label" value="FREIGHT"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ORDERS"/>
+	</field>
+	<variable name="ORDERID1" resetType="Group" calculation="Count" resetGroup="Empleado" class="java.lang.Integer">
+		<expression><![CDATA[$F{ORDERID}]]></expression>
+	</variable>
+	<variable name="CUSTOMERID1" resetType="Group" calculation="DistinctCount" resetGroup="Empleado" class="java.lang.Integer">
+		<expression><![CDATA[$F{CUSTOMERID}]]></expression>
+	</variable>
+	<variable name="FREIGHT1" resetType="Group" calculation="Highest" resetGroup="Empleado" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{FREIGHT}]]></expression>
+	</variable>
+	<variable name="FREIGHT2" resetType="Group" calculation="Sum" resetGroup="Empleado" class="java.math.BigDecimal">
+		<expression><![CDATA[$F{FREIGHT}]]></expression>
+	</variable>
+	<variable name="ORDERID2" resetType="Column" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{ORDERID}]]></expression>
+	</variable>
+	<variable name="ORDERID3" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{ORDERID}]]></expression>
+	</variable>
+	<variable name="ORDERID4" resetType="Group" calculation="Count" resetGroup="Empleado" class="java.lang.Integer">
+		<expression><![CDATA[$F{ORDERID}]]></expression>
+	</variable>
+	<variable name="ORDERID5" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{ORDERID}]]></expression>
+	</variable>
+	<group name="Empleado">
+		<expression><![CDATA[$F{EMPLOYEEID}]]></expression>
+		<groupHeader>
+			<band height="30">
+				<element kind="textField" uuid="bcb2e8ed-3668-4d8c-86fb-7765bda1a828" x="116" y="1" width="90" height="16">
+					<expression><![CDATA[$F{EMPLOYEEID}]]></expression>
+				</element>
+				<element kind="staticText" uuid="d7f04c06-86c5-4eca-99f3-4ce19df6aac3" x="70" y="0" width="46" height="18">
+					<text><![CDATA[Empleado]]></text>
+				</element>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="34">
+				<element kind="textField" uuid="8254e275-210c-4c6a-9668-db3a7a55eb6d" x="70" y="13" width="50" height="14">
+					<expression><![CDATA[$V{ORDERID1}]]></expression>
+				</element>
+				<element kind="staticText" uuid="b9b99a56-ec6e-441b-b98b-520b9f49d435" x="0" y="13" width="70" height="14">
+					<text><![CDATA[Nº de pedidos]]></text>
+				</element>
+				<element kind="textField" uuid="3492031f-6902-4304-8f73-ebe93c02a7a3" x="190" y="13" width="50" height="14">
+					<expression><![CDATA[$V{CUSTOMERID1}]]></expression>
+				</element>
+				<element kind="staticText" uuid="dd3d416e-f79a-491b-98a7-7a317a7a43ea" x="120" y="12" width="68" height="14">
+					<text><![CDATA[Nº de clientes]]></text>
+				</element>
+				<element kind="textField" uuid="4e83ed27-4b58-4aff-9df3-582fa9b2751b" x="310" y="13" width="50" height="14" pattern="#,##0.00">
+					<expression><![CDATA[$V{FREIGHT1}]]></expression>
+				</element>
+				<element kind="staticText" uuid="c5eb2375-ab08-48a7-8ae9-ee03b3bf9ed1" x="240" y="13" width="70" height="14">
+					<text><![CDATA[Porte mas alto]]></text>
+				</element>
+				<element kind="textField" uuid="af4d8e96-a9eb-4bce-a88b-25594be4a546" x="430" y="13" width="70" height="16" pattern="#,##0.00">
+					<expression><![CDATA[$V{FREIGHT2}]]></expression>
+				</element>
+				<element kind="staticText" uuid="51a5ef95-69d1-419d-962b-3f0ac3fc6232" x="360" y="13" width="70" height="14">
+					<text><![CDATA[Total portes]]></text>
+				</element>
+			</band>
+		</groupFooter>
+	</group>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="ec8c613d-fca7-46a0-acb9-89841e0c94b2" x="30" y="20" width="280" height="40" fontSize="24.0">
+			<text><![CDATA[Pedidos por empleado]]></text>
+		</element>
+		<element kind="textField" uuid="1091e567-551f-4bcf-9489-5abd18684ebe" x="334" y="30" width="70" height="20">
+			<expression><![CDATA[$P{anio}]]></expression>
+		</element>
+		<element kind="staticText" uuid="ce6fe0ff-3e02-4b49-9152-6702bd09cacd" x="310" y="30" width="24" height="20">
+			<text><![CDATA[Año]]></text>
+		</element>
+	</title>
+	<pageHeader height="30" splitType="Stretch">
+		<element kind="textField" uuid="62b18717-0755-4dc0-88ad-8e8a53f5825e" x="0" y="0" width="100" height="19" pattern="dd/MM/yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</pageHeader>
+	<columnHeader height="47" splitType="Stretch">
+		<element kind="staticText" uuid="63a29454-fec0-414e-b34e-3496e584baf6" x="70" y="0" width="70" height="18" hTextAlign="Center">
+			<text><![CDATA[Nº pedido]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="85fdd806-c821-41ef-b129-957ba74f57ca"/>
+		</element>
+		<element kind="staticText" uuid="5b20d9da-2490-4e96-ab2d-66825f479400" x="140" y="2" width="100" height="16" hTextAlign="Center">
+			<text><![CDATA[Fecha pedido]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="795f85ab-b782-4ca8-9f51-9a70e8bfaecc"/>
+		</element>
+		<element kind="staticText" uuid="82658260-d84d-43f8-b11e-31ea8fc799ad" x="240" y="2" width="100" height="16" hTextAlign="Center">
+			<text><![CDATA[Cliente]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d58b8294-d972-473f-be46-b2589611265e"/>
+		</element>
+		<element kind="staticText" uuid="aac3f33d-b999-4ce4-ac93-b6783b5c9f37" x="340" y="0" width="100" height="18" hTextAlign="Center">
+			<text><![CDATA[Pais]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf6d6f9a-9423-4f57-bb84-25c8e410a216"/>
+		</element>
+		<element kind="staticText" uuid="8f679de4-ff20-4baa-b6d8-865f7d7aeeda" x="440" y="0" width="100" height="18" hTextAlign="Center">
+			<text><![CDATA[Portes]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3384e060-8242-49c5-ae5b-1d393661ef34"/>
+		</element>
+		<element kind="staticText" uuid="18fb4812-caf5-4e68-967f-9254828d7979" x="0" y="2" width="70" height="16" hTextAlign="Center">
+			<text><![CDATA[Pedido nº]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="6bde797d-0548-4eb1-add8-203df2eef841" x="70" y="0" width="70" height="18" hTextAlign="Center" style="FechaRojo">
+				<expression><![CDATA[$F{ORDERID}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="85fdd806-c821-41ef-b129-957ba74f57ca"/>
+			</element>
+			<element kind="textField" uuid="6b20f750-a9f3-4873-a2ec-119cf49d95b9" x="140" y="0" width="100" height="18" pattern="dd/MM/yyyy" hTextAlign="Center" style="FechaRojo">
+				<expression><![CDATA[$F{ORDERDATE}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="795f85ab-b782-4ca8-9f51-9a70e8bfaecc"/>
+			</element>
+			<element kind="textField" uuid="6abcc1bf-2c9d-48da-8fb2-d8df4c95a6aa" x="240" y="0" width="100" height="18" hTextAlign="Center" style="FechaRojo">
+				<expression><![CDATA[$F{CUSTOMERID}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d58b8294-d972-473f-be46-b2589611265e"/>
+			</element>
+			<element kind="textField" uuid="d4ea3e37-918b-4a9b-89f1-0845a2e95adf" x="340" y="0" width="100" height="18" hTextAlign="Center" style="FechaRojo">
+				<expression><![CDATA[$F{SHIPCOUNTRY}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf6d6f9a-9423-4f57-bb84-25c8e410a216"/>
+			</element>
+			<element kind="textField" uuid="a38ca0c2-32d2-42a7-9123-c044073e6c24" x="440" y="0" width="100" height="18" pattern="#,##0.00" hTextAlign="Center" style="FechaRojo">
+				<expression><![CDATA[$F{FREIGHT}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3384e060-8242-49c5-ae5b-1d393661ef34"/>
+			</element>
+			<element kind="textField" uuid="a2e04302-4dec-4f02-977f-4e4d13388177" x="0" y="0" width="70" height="18" printWhenGroupChanges="Empleado" hTextAlign="Center" style="FechaRojo">
+				<expression><![CDATA[$V{ORDERID4}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<summary height="436" splitType="Stretch">
+		<element kind="staticText" uuid="f76449f3-a847-448a-96ea-bebb9174ccaf" x="2" y="10" width="76" height="20" hTextAlign="Center">
+			<text><![CDATA[Total pedidos]]></text>
+		</element>
+		<element kind="chart" chartType="bar" uuid="5de6dedb-8d9d-4586-b82c-f5f6cfb42a7d" x="-9" y="50" width="572" height="332" showLegend="false" evaluationTime="Report" linkType="None" linkTarget="Self">
+			<titleExpression><![CDATA["Pedidos por empleado"]]></titleExpression>
+			<dataset kind="category" incrementType="Group" incrementGroup="Empleado" resetType="Report">
+				<series>
+					<seriesExpression><![CDATA["numero de pedidos"]]></seriesExpression>
+					<categoryExpression><![CDATA[$F{EMPLOYEEID}]]></categoryExpression>
+					<valueExpression><![CDATA[$V{ORDERID1}]]></valueExpression>
+				</series>
+			</dataset>
+			<plot categoryAxisLabelColor="#000000" categoryAxisTickLabelColor="#000000" categoryAxisTickLabelMask="" categoryAxisLineColor="#000000" valueAxisLabelColor="#000000" valueAxisTickLabelColor="#000000" valueAxisLineColor="#000000">
+				<categoryAxisLabelExpression><![CDATA["Nª empleado"]]></categoryAxisLabelExpression>
+				<valueAxisLabelExpression><![CDATA["Numero de pedidos"]]></valueAxisLabelExpression>
+				<itemLabel/>
+			</plot>
+		</element>
+		<element kind="staticText" uuid="218e5f8f-73a8-4f09-8951-ccd1484ab7d9" x="463" y="390" width="100" height="20">
+			<text><![CDATA[Álvaro Blanco Marcos]]></text>
+		</element>
+		<element kind="textField" uuid="50071a19-7b88-4316-bc5d-2760215932f4" x="4" y="30" width="73" height="15" hTextAlign="Center">
+			<expression><![CDATA[$V{ORDERID5}]]></expression>
+		</element>
+	</summary>
+	<noData height="69">
+		<element kind="staticText" uuid="26d3dfca-45f8-4bbf-a845-7656c7f90872" x="-20" y="5" width="594" height="46" fontSize="24.0" hTextAlign="Center">
+			<text><![CDATA[No hay pedidos en el año elegido]]></text>
+		</element>
+	</noData>
+</jasperReport>
